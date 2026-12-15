@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yours Sincerely</title>
+<meta name="claude:search" content="An interactive 90-minute English lesson on writing a persuasive formal letter. Students drag the parts of a letter onto a letter template, match sign-offs to situations, sort sentences by register, reorder a jumbled persuasive letter, then write and self-check their own formal letter. Stationery-style design with an envelope and stamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#1b2a4a,#eef1f8);--mut:light-dark(#5b6478,#a7b0c4);--acc:light-dark(#1b2a4a,#9db4e8);--onacc:light-dark(#fff,#0f1626);--acc2:light-dark(#c8102e,#ff6b7d);--sup:light-dark(#c8102e,#ff6b7d);--pan:light-dark(#eef1f8,#18223a);--rule:light-dark(#d9deea,#2a3654);--card:light-dark(#ffffff,#141d31);--ok:light-dark(#1d7a46,#5fd398);--bad:light-dark(#b3261e,#ff8a80);--hf:"Libre Baskerville",Georgia,serif;--bf:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:". sender" ". date" "recip ." "subj subj" "salut salut" "open open" "close close" "signoff ." "name .";gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:20px;box-shadow:0 8px 24px rgba(27,42,74,.12);font-family:var(--hf)}
+.letter .tile{font-family:var(--hf)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.1;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:36px 0;border-top:1px solid var(--rule)}
+p{max-width:70ch}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
+button:disabled{opacity:.35;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+select,input,textarea{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;width:100%}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc2,var(--acc));margin-bottom:6px}
+.time{font-size:13px;color:var(--mut);font-weight:500}
+.small{font-size:13px;color:var(--mut)}
+.mt{margin-top:18px}
+.fb{margin-top:12px;font-weight:600;min-height:1.6em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.panel{background:var(--pan);border-radius:12px;padding:18px 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.q{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.q legend{font-weight:600;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:center;min-height:40px}
+.opt input{width:20px;min-height:20px;flex:none}
+.opt.card{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--card)}
+.opt.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.opt.bad{border-color:var(--bad)}
+.convs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.conv{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--card)}
+.conv h3{font-size:18px;margin-bottom:6px}.conv p{margin:0;font-size:15px}
+.conv .ex{margin-top:8px;font-size:14px;color:var(--sup)}
+.sort{display:grid;gap:10px;margin-top:12px}
+.sort .it{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--card)}
+.sort .st{font-size:17px}
+.sort .it.ok{border-color:var(--ok)}.sort .it.bad{border-color:var(--bad)}
+.paper{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;font-size:17px}
+.paper h3{font-size:clamp(22px,3vw,30px)}
+.seg{border-bottom:2px dotted var(--sup);cursor:pointer}
+.seg.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok)}
+.seg.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);border-color:var(--bad)}
+.paper sup{font-family:var(--bf);font-size:12px;font-weight:700;color:#fff;background:var(--sup);border-radius:10px;padding:1px 6px;margin-left:3px}
+.anno{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:16px}
+.anno label,.form label,.write label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.tok{font-size:18px;line-height:1.95}
+.w{cursor:pointer;border-radius:4px;padding:1px 2px}
+.w.on{background:color-mix(in srgb,var(--acc) 22%,transparent);outline:1px solid var(--acc)}
+.w.hit{background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.w.miss{text-decoration:underline wavy var(--bad)}
+.pyr{display:grid;gap:8px;margin-top:12px}
+.pi{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pi .n{font-family:var(--hf);font-weight:700;font-size:22px;text-align:center;color:var(--acc2,var(--acc))}
+.pi .b{display:flex;gap:6px}.pi .b button{min-width:44px;padding:6px}
+.pi.ok{border-color:var(--ok)}.pi.bad{border-color:var(--bad)}
+.briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.brief{border:2px solid var(--rule);border-radius:12px;padding:16px;background:var(--card);text-align:left;font-weight:400}
+.brief[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.brief p{margin:0 0 6px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.write{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:10px}
+.write label{margin-bottom:12px}
+textarea.big{min-height:360px;font-size:17px;line-height:1.6}
+.count{font-size:14px;font-weight:600}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;font-size:15px}
+.ic{font-weight:700}.ic.y{color:var(--ok)}.ic.n{color:var(--bad)}.ic.q{color:var(--mut)}
+.self{display:grid;gap:8px}
+.self label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;font-size:15px;font-weight:400}
+.self input{min-height:20px;width:20px;margin:3px 0 0}
+.toddle{border:2px solid var(--acc);border-radius:12px;padding:16px 18px;margin-top:22px}
+.toddle ol{margin:0 0 10px;padding-left:20px}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.plan a{font-size:13px;padding:6px 10px;border:1px solid var(--rule);border-radius:20px;color:var(--ink);text-decoration:none;background:var(--card)}
+.placewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:12px}
+.bank{display:flex;flex-direction:column;gap:8px}
+.tile{text-align:left;font-weight:500;font-size:14px;line-height:1.35;border-radius:8px;border:1px dashed var(--sup);background:var(--card);padding:8px 10px;cursor:grab;white-space:pre-line}
+.tile.sel{outline:3px solid var(--acc)}
+.tile.in{border-style:solid;border-color:var(--rule);width:100%}
+.slot{border:2px dashed var(--rule);border-radius:8px;min-height:52px;padding:4px;display:flex;align-items:stretch}
+.slot .hint{font-size:12px;color:var(--mut);padding:6px}
+.slot.ok{border-color:var(--ok);border-style:solid}.slot.bad{border-color:var(--bad);border-style:solid}
+footer{padding:24px 18px 40px;font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
+@media(max-width:820px){.write,.placewrap{grid-template-columns:1fr}.sort .it{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--pan);padding:34px 0 40px}
+.hg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,52px);line-height:1.05}
+.hero p{font-size:17px}
+.hero .meta{font-size:13px;color:var(--mut);margin-bottom:12px}
+.env{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px rgba(27,42,74,.18))}
+@media(max-width:760px){.hg{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap hg">
+  <div>
+    <div class="meta">MYP5 English Language and Literature · Formal letter · Global context: Identities and relationships · 90 minutes</div>
+    <h1>Yours sincerely: letters that get a reply</h1>
+    <p>A formal letter is one of the oldest ways to ask someone with power to change something. It succeeds when its layout is correct, its register is controlled, and its argument walks the reader step by step towards yes.</p>
+    <nav class="plan" id="plan" aria-label="Lesson parts"></nav>
+  </div>
+  <svg class="env" viewBox="0 0 420 260" role="img" aria-label="An envelope with a red stamp, addressed to the Director, with a letter sliding out that begins Dear Ms Kask">
+    <rect x="70" y="20" width="280" height="170" rx="4" fill="#ffffff" stroke="#d9deea"/>
+    <g fill="#1b2a4a" font-family="Libre Baskerville,Georgia,serif"><text x="92" y="58" font-size="15">Dear Ms Kask,</text></g>
+    <g stroke="#b9c2d6" stroke-width="5" stroke-linecap="round"><path d="M92 80h230M92 98h210M92 116h225M92 134h160"/></g>
+    <rect x="20" y="110" width="380" height="140" rx="6" fill="#1b2a4a"/>
+    <path d="M20 116l190 82 190-82" fill="none" stroke="#2d4170" stroke-width="3"/>
+    <rect x="322" y="126" width="58" height="68" rx="3" fill="#c8102e" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="351" cy="160" r="15" fill="none" stroke="#fff" stroke-width="2"/>
+    <g fill="#ffffff" font-family="Inter,Arial" font-size="13"><text x="120" y="214">The Director</text><text x="120" y="232" opacity=".75">Central City Library</text></g>
+  </svg>
+</div></header>
+
+<main id="main"></main>
+<footer class="wrap">Formal letter · Global context: Identities and relationships · All names, addresses and organisations are invented for practice.</footer>
+<script>
+window.CFG = {
+key: 'yours-sincerely', title: 'Yours Sincerely: formal letter', file: 'Formal letter',
+briefs: ['The sports centre', 'The newspaper editor', 'The school director'],
+sections: [
+{ type: 'mcq', id: 's1', tag: 'Starter', short: 'Starter', time: 5, h: 'AMP warm-up: why write a formal letter?', p: ['Answer, then check.'], items: [
+  { q: 'Who is usually the **audience** of a persuasive formal letter?', o: ['A close friend', 'One specific person with the power to make a decision', 'Everyone on social media'], a: 1, why: 'You write to the person who can say yes: a director, a manager, an editor.' },
+  { q: 'What is its usual **purpose**?', o: ['To entertain with a story', 'To request, complain or propose, and persuade the reader to act', 'To share private feelings'], a: 1, why: 'A formal letter wants something to happen.' },
+  { q: 'Why does a formal letter stay polite, even when the writer is angry?', o: ['Because the rules say so, nothing more', 'Because a respectful tone makes the reader more likely to agree and reply', 'Because anger is not allowed in writing'], a: 1, why: 'Register serves purpose: a calm, reasoned letter is harder to dismiss.' },
+]},
+{ type: 'conv', id: 's2', tag: 'Part 1', short: 'Conventions', time: 7, h: 'The letter toolkit', p: ['Letters range from warm notes to official complaints. The relationship between writer and reader decides the register.'], items: [
+  ['Audience', 'One specific reader. The relationship decides everything else.', 'Ms Kask, Director of the Central City Library.'],
+  ['Purpose', 'To request, complain, propose, apply, apologise or reconnect.', 'To propose a new shelf of books.'],
+  ['Formal layout', 'Your address top right, the date below it; the recipient\'s name and address on the left; an optional subject line.', 'Re: A shelf for the languages of our city'],
+  ['Salutation', '"Dear Ms Kask," when you know the name; "Dear Sir or Madam," when you do not.', 'Titles: Mr, Ms, Dr, Professor.'],
+  ['Opening', 'State who you are and why you are writing, in the first sentence or two.', '"I am writing on behalf of the student council to propose..."'],
+  ['Body', 'One clear point per paragraph, in a logical order that builds towards your request.', 'Situation, why it matters, proposal, answering doubts.'],
+  ['Register and tone', 'Formal: no contractions, no slang, no exclamation marks. Polite and measured, even when firm.', '"I would be grateful if..." not "Please sort this out!"'],
+  ['Sign-off', '"Yours sincerely," with a named reader; "Yours faithfully," with "Dear Sir or Madam". Then your full name.', 'Yours sincerely, Mari Tamm'],
+]},
+{ type: 'place', id: 's3', tag: 'Part 2', short: 'Letter layout', time: 12, h: 'Build the letter', p: ['Put every piece of this formal letter in its correct place on the page. Drag the pieces, or click a piece and then click where it goes.'], done: 'Perfect layout: this letter looks professional before a word is read.',
+  tiles: [
+    { id: 'sender', t: '14 Birch Street\nTallinn 10111' }, { id: 'date', t: '14 January 2027' },
+    { id: 'recip', t: 'Ms Helena Kask\nDirector, Central City Library\n8 Harbour Road\nTallinn 10145' },
+    { id: 'subj', t: 'Re: A shelf for the languages of our city' }, { id: 'salut', t: 'Dear Ms Kask,' },
+    { id: 'open', t: 'I am writing on behalf of the student council of Linden International School to propose a new "Languages of Our City" shelf at your library.' },
+    { id: 'close', t: 'I would welcome the opportunity to discuss this with you and look forward to your reply.' },
+    { id: 'signoff', t: 'Yours sincerely,' }, { id: 'name', t: 'Mari Tamm\nStudent Council President' },
+  ],
+  slots: [['sender', 'Your address'], ['date', 'Date'], ['recip', 'Recipient\'s name and address'], ['subj', 'Subject line'], ['salut', 'Salutation'], ['open', 'Opening paragraph'], ['close', 'Closing sentence'], ['signoff', 'Sign-off'], ['name', 'Your name and role']] },
+{ type: 'sort', id: 's4', tag: 'Part 3', short: 'Sign-offs', time: 6, h: 'Match the sign-off', p: ['Choose the right sign-off for each letter.'], cats: ['Yours sincerely,', 'Yours faithfully,', 'Best wishes,', 'Love,'], items: [
+  ['A letter beginning "Dear Sir or Madam," asking to volunteer at a festival.', 'Yours faithfully,', 'You do not know the reader\'s name.'],
+  ['A letter beginning "Dear Ms Kask," proposing a new library shelf.', 'Yours sincerely,', 'You know the reader\'s name.'],
+  ['A letter beginning "Dear Mr Lepp," complaining about a refund.', 'Yours sincerely,', 'A named reader, even in a complaint.'],
+  ['A reference letter beginning "To whom it may concern,".', 'Yours faithfully,', 'An unknown reader.'],
+  ['A thank-you note to a former coach you know well.', 'Best wishes,', 'Warm but still respectful.'],
+  ['A letter to your grandmother.', 'Love,', 'Close family: informal and affectionate.'],
+]},
+{ type: 'sort', id: 's5', tag: 'Part 4', short: 'Register', time: 8, h: 'Formal or informal?', p: ['Sort each sentence by register. For each informal one, think about how you would make it formal.'], cats: ['Formal', 'Informal'], items: [
+  ['I am writing to request a meeting at your earliest convenience.', 'Formal', 'Complete sentence, polite request, no contractions.'],
+  ['Hey, just wanted to ask if we could meet sometime?', 'Informal', '"Hey" and "just wanted to" belong in a chat.'],
+  ['The current arrangement is, frankly, a total mess.', 'Informal', '"Frankly" and "a total mess" are emotional and vague.'],
+  ['The current arrangement has caused considerable difficulty for students.', 'Formal', 'Measured and precise.'],
+  ['I\'d love it if you could sort this out ASAP!!', 'Informal', 'Contraction, slang, abbreviation and exclamation marks.'],
+  ['I would be grateful if this could be resolved before the end of term.', 'Formal', 'Polite, specific and firm.'],
+  ['Loads of kids reckon the library is boring.', 'Informal', '"Loads", "kids" and "reckon" are colloquial.'],
+  ['Many students have told us that they rarely find books in their own languages.', 'Formal', 'Specific evidence in a neutral tone.'],
+]},
+{ type: 'order', id: 's6', tag: 'Part 5', short: 'Order the letter', time: 8, h: 'Rebuild the persuasive letter', p: ['These are the six body paragraphs of the library letter, jumbled. Put them in order using the six-step path: **reason, situation, why it matters, proposal, answering doubts, close.**'], done: 'Correct: reason, situation, why it matters, proposal, answering doubts, close. Each paragraph prepares the reader for the next.', hint: 'Ask: what does the reader need to know first, to agree with the next paragraph?', items: [
+  'I am writing on behalf of the student council of Linden International School to propose a new "Languages of Our City" shelf at the Central City Library.',
+  'At present, students at our school speak more than forty languages, yet the library\'s collection for young readers is almost entirely in Estonian, English and Russian.',
+  'As a result, many students never see their home language on a library shelf. For a young person in a new country, this quietly suggests that part of who they are does not belong here.',
+  'We would therefore propose a small shelf of donated books in students\' home languages, together with a monthly reading afternoon led by students and their families.',
+  'We understand that space and budgets are limited. However, our families have already offered to donate the first two hundred books, and students will volunteer to organise the events.',
+  'I would welcome the opportunity to discuss this proposal with you, and I look forward to your reply.',
+]},
+{ type: 'briefs', id: 's7', tag: 'Part 6', short: 'Plan', time: 8, h: 'Choose your letter and plan', p: ['Choose **one**. Invent a name and address for the person you write to.'], gc: '**Global context: Identities and relationships.** Your letter explores belonging: how decisions made by people with power affect who feels welcome, seen and included.', items: [
+  ['The sports centre', 'Write to the manager of a local sports centre requesting beginner-friendly sessions for teenagers who feel they do not belong in competitive sport.', 'Doubt to answer: cost, staff, space.'],
+  ['The newspaper editor', 'A local newspaper described teenagers as "glued to their phones and uninterested in their city". Write to the editor requesting a fairer feature about young people.', 'Doubt to answer: "it was only one article".'],
+  ['The school director', 'Write to your school director requesting signs, menus and announcements in more of the school community\'s languages.', 'Doubt to answer: cost, time, which languages.'],
+], plan: ['Audience: who is your reader, and what do they care about?', 'Message: what exactly do you want them to agree to? (one sentence)', 'Purpose verbs: request, propose, persuade...', 'Your evidence: one fact or example', 'The doubt you will answer, and your answer'] },
+{ type: 'write', id: 's8', tag: 'Part 7', short: 'Write and check', time: 35, h: 'Write and check your letter', p: ['Write **350 to 450 words** in the letter body. Fill in the layout boxes too. Your work saves in this browser as you type, but only on this device: download or copy it before you leave.'],
+  fields: [{ id: 'nm', label: 'Your name' }, { id: 'snd', label: 'Your address (top right)', rows: 2 }, { id: 'dt', label: 'Date' }, { id: 'rcp', label: 'Recipient\'s name, role and address (left)', rows: 4 }, { id: 'sub', label: 'Subject line (Re: ...)' }, { id: 'sal', label: 'Salutation' }, { id: 'body', label: 'Body of the letter (leave a blank line between paragraphs)', rows: 16, big: true }, { id: 'so', label: 'Sign-off' }, { id: 'sig', label: 'Your name and role' }],
+  count: ['body'], target: [350, 450],
+  self: ['My first paragraph says who I am and why I am writing.', 'Each paragraph has one job, following the six-step path.', 'I answer at least one doubt the reader might have.', 'My register stays formal and polite throughout.', 'My request is specific and practical.'],
+  checks: (v, { words, paras }) => {
+    const ps = paras(v.body), sal = v.sal.trim(), so = v.so.trim().toLowerCase();
+    const unknown = /sir or madam|to whom/i.test(sal), named = /^dear\s+(mr|ms|mrs|miss|dr|professor|prof)\.?\s+\S/i.test(sal);
+    const contr = (v.body.match(/\b\w+(n't|'re|'ll|'ve|'m|'d)\b/gi) || []);
+    const months = /(january|february|march|april|may|june|july|august|september|october|november|december)/i;
+    return [
+      [v.snd.split('\n').filter(x => x.trim()).length >= 2, 'Your address: at least 2 lines.'],
+      [/\d/.test(v.dt) && months.test(v.dt), /\d/.test(v.dt) && months.test(v.dt) ? 'Date written out (for example 14 January 2027).' : 'Write the date in full, with the month as a word.'],
+      [v.rcp.split('\n').filter(x => x.trim()).length >= 3, 'Recipient: name, role and address (at least 3 lines).'],
+      [/^re:/i.test(v.sub.trim()) || v.sub.trim().length > 5, v.sub.trim() ? 'Subject line included.' : 'Add a subject line.'],
+      [/^dear\b/i.test(sal) || /^to whom/i.test(sal), sal ? (/^dear\b|^to whom/i.test(sal) ? 'Salutation is formal.' : 'Start the salutation with "Dear".') : 'Add a salutation.'],
+      [(unknown && so.startsWith('yours faithfully')) || (named && so.startsWith('yours sincerely')), unknown ? (so.startsWith('yours faithfully') ? 'Sign-off matches "Dear Sir or Madam".' : 'With "Dear Sir or Madam", sign off "Yours faithfully,".') : named ? (so.startsWith('yours sincerely') ? 'Sign-off matches your named reader.' : 'With a named reader, sign off "Yours sincerely,".') : 'Use "Dear Ms/Mr Surname," or "Dear Sir or Madam," so the sign-off can match.'],
+      [v.words >= 330 && v.words <= 470, `${v.words} words in the body. Target: 350 to 450.`],
+      [ps.length >= 5, `${ps.length} paragraphs. The six-step path needs 5 or 6.`],
+      [/\b(I am writing|I write)\b/i.test(ps[0] || ''), /\b(I am writing|I write)\b/i.test(ps[0] || '') ? 'Opening states why you are writing.' : 'Open with your reason: "I am writing to..."'],
+      [/\b(propose|suggest|request|recommend|would like to ask|would be grateful)\b/i.test(v.body), 'A clear request or proposal is made.'],
+      [/\b(I understand|although|while|however|admittedly|we recognise|we recognize)\b/i.test(v.body), /\b(I understand|although|while|however|admittedly|we recognise|we recognize)\b/i.test(v.body) ? 'You answer a doubt (concession).' : 'Answer a doubt: "I understand that... However,..."'],
+      [/\b(look forward|reply|response|opportunity to discuss|meet with you)\b/i.test(ps[ps.length - 1] || ''), 'Closing paragraph asks for a response.'],
+      [!contr.length && !/!/.test(v.body), contr.length ? `Contractions found: ${[...new Set(contr)].slice(0, 5).join(', ')}. Write them in full.` : /!/.test(v.body) ? 'Remove exclamation marks: they break the formal register.' : 'Formal register: no contractions or exclamation marks.'],
+    ];
+  } },
+]};
+
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const C = window.CFG, KEY = 'task-' + C.key + '-v1', CK = {}, SAVE = {};
+const fb = (id, ok, msg) => { const e = $('#fb-' + id); e.className = 'fb ' + (ok ? 'ok' : 'bad'); e.textContent = msg; };
+const words = t => (String(t).match(/\S+/g) || []).length;
+const paras = t => String(t).split(/\n\s*\n|\n/).map(p => p.trim()).filter(Boolean);
+const derange = n => { const a = [...Array(n).keys()]; do { for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } } while (a.some((v, i) => v === i)); return a; };
+let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const head = s => `<span class="tag">${esc(s.tag)}</span> ${s.time ? `<span class="time">${s.time} minutes</span>` : ''}<h2>${esc(s.h)}</h2>${(s.p || []).map(x => `<p>${md(x)}</p>`).join('')}`;
+const btns = (id, reveal) => `<div class="row"><button class="go" data-check="${id}">Check my answers</button>${reveal ? `<button data-reveal="${id}">Show answers</button>` : ''}</div><div class="fb" id="fb-${id}" aria-live="polite"></div>`;
+const R = {
+  mcq(s) {
+    CK[s.id] = () => { let n = 0; s.items.forEach((x, i) => { const v = $(`input[name=${s.id}q${i}]:checked`), ok = v && +v.value === x.a; if (ok) n++; $(`#${s.id}w${i}`).textContent = v ? (ok ? 'Correct. ' : 'Not quite. ') + x.why : 'Choose an answer.'; }); fb(s.id, n === s.items.length, `${n} of ${s.items.length} correct.`); };
+    return head(s) + s.items.map((x, i) => `<fieldset class="q"><legend>${i + 1}. ${md(x.q)}</legend>${x.o.map((o, j) => `<label class="opt"><input type="radio" name="${s.id}q${i}" value="${j}"> <span>${md(o)}</span></label>`).join('')}<div class="small" id="${s.id}w${i}"></div></fieldset>`).join('') + btns(s.id);
+  },
+  conv(s) { return head(s) + `<div class="convs">${s.items.map(c => `<div class="conv"><h3>${esc(c[0])}</h3><p>${md(c[1])}</p>${c[2] ? `<div class="ex">${md(c[2])}</div>` : ''}</div>`).join('')}</div>`; },
+  sort(s) {
+    CK[s.id] = () => { let n = 0; s.items.forEach((x, i) => { const el = $(`#${s.id}i${i}`), v = $('select', el).value, ok = v === x[1]; if (ok) n++; el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok); $('.why', el).textContent = v ? (ok ? '✓ ' : '✗ ') + (x[2] || '') : ''; }); fb(s.id, n === s.items.length, `${n} of ${s.items.length} correct.` + (n < s.items.length ? ' Read the notes under the red ones, change them, and check again.' : ' All correct.')); };
+    SAVE[s.id] = true;
+    return head(s) + `<div class="sort">${s.items.map((x, i) => `<div class="it" id="${s.id}i${i}"><div><span class="st">${md(x[0])}</span><div class="why small"></div></div><select aria-label="Category"><option value="">Choose...</option>${s.cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>`).join('')}</div>` + btns(s.id);
+  },
+  label(s) {
+    let n = 0; s.model.forEach(m => { if (m.a !== undefined) m.n = ++n; });
+    const ans = s.model.filter(m => m.n).map(m => m.a);
+    CK[s.id] = () => { let k = 0; ans.forEach((a, i) => { const v = $(`#${s.id}a${i}`).value, ok = v !== '' && +v === a, seg = $(`#${s.id} .seg[data-n="${i + 1}"]`); if (ok) k++; seg.classList.toggle('ok', ok); seg.classList.toggle('bad', !ok); }); fb(s.id, k === ans.length, `${k} of ${ans.length} correct.` + (k < ans.length ? ' Red parts need another look.' : ' ' + (s.done || 'Excellent.'))); };
+    CK[s.id + 'R'] = () => { ans.forEach((a, i) => $(`#${s.id}a${i}`).value = a); CK[s.id](); };
+    return head(s) + `<div class="paper">${s.model.map(m => { const inner = m.n ? `<span class="seg" data-n="${m.n}" tabindex="0">${md(m.t)}</span><sup>${m.n}</sup>` : md(m.t); return m.h ? `<h3>${inner}</h3>` : `<p${m.cls ? ` class="${m.cls}"` : ''}>${inner}</p>`; }).join('')}</div>${s.note ? `<p class="small">${md(s.note)}</p>` : ''}<div class="anno">${ans.map((_, i) => `<label>Part ${i + 1}<select id="${s.id}a${i}"><option value="">Choose...</option>${s.opts.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>` + btns(s.id, true);
+  },
+  tokens(s) {
+    CK[s.id] = () => { let hit = 0, wrong = 0; $$(`#${s.id} .w`).forEach(w => { const on = w.classList.contains('on'); w.classList.remove('hit', 'miss'); if (+w.dataset.hit && on) { hit++; w.classList.add('hit'); } else if (+w.dataset.hit) w.classList.add('miss'); else if (on && !(s.extra || []).includes(w.textContent)) wrong++; }); fb(s.id, hit === s.count && !wrong, `You found ${hit} of ${s.count}.` + (wrong ? ` ${wrong} of your choices ${wrong === 1 ? 'is' : 'are'} not what we are looking for.` : '') + (hit < s.count ? ' Wavy underlines show the ones you missed.' : '')); };
+    CK[s.id + 'R'] = () => { $$(`#${s.id} .w`).forEach(w => w.classList.toggle('on', +w.dataset.hit === 1)); CK[s.id](); };
+    const html = s.text.replace(/\[\[(.+?)\]\]|([^\s\[]+)/g, (m, h, w) => `<span class="w" tabindex="0" role="button" aria-pressed="false" data-hit="${h ? 1 : 0}">${esc(h || w)}</span>`).replace(/<\/span><span/g, '</span> <span');
+    const after = s.after ? `<h3 class="mt">${esc(s.after.h)}</h3><p>${md(s.after.p)}</p><textarea id="${s.id}rw" rows="5" aria-label="${esc(s.after.h)}"></textarea><div class="row"><button data-show="${s.id}m">Compare with a model</button></div><div class="panel" id="${s.id}m" hidden>${md(s.after.model)}</div>` : '';
+    return head(s) + `<div class="panel tok">${html}</div>` + btns(s.id, true) + after;
+  },
+  pick(s) {
+    CK[s.id] = () => { const v = $(`input[name=${s.id}]:checked`); if (!v) return fb(s.id, false, 'Choose one first.'); const o = s.opts[+v.value]; $$(`#${s.id} .opt`).forEach((l, i) => { l.classList.toggle('ok', s.opts[i].best && i === +v.value); l.classList.toggle('bad', !s.opts[i].best && i === +v.value); }); fb(s.id, !!o.best, (o.best ? 'Yes. ' : 'Not the strongest. ') + o.why); };
+    return head(s) + (s.q ? `<p><b>${md(s.q)}</b></p>` : '') + s.opts.map((o, i) => `<label class="opt card"><input type="radio" name="${s.id}" value="${i}"> <span>${md(o.t)}</span></label>`).join('') + `<div class="row"><button class="go" data-check="${s.id}">Check my choice</button></div><div class="fb" id="fb-${s.id}" aria-live="polite"></div>`;
+  },
+  order(s) {
+    let ord = derange(s.items.length);
+    const draw = () => { $(`#${s.id}L`).innerHTML = ord.map((p, i) => `<div class="pi" data-p="${p}"><div class="n">${i + 1}</div><div>${md(s.items[p])}</div><div class="b"><button aria-label="Move up" data-mv="${i}" data-d="-1" ${i ? '' : 'disabled'}>↑</button><button aria-label="Move down" data-mv="${i}" data-d="1" ${i === ord.length - 1 ? 'disabled' : ''}>↓</button></div></div>`).join(''); };
+    CK[s.id] = () => { const ok = ord.every((p, i) => p === i); $$(`#${s.id}L .pi`).forEach((el, i) => { el.classList.toggle('ok', +el.dataset.p === i); el.classList.toggle('bad', +el.dataset.p !== i); }); fb(s.id, ok, ok ? s.done : 'Not yet. Green items are in the right place. ' + (s.hint || '')); };
+    queueMicrotask(() => { draw(); $(`#${s.id}L`).addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (!b) return; const i = +b.dataset.mv, j = i + +b.dataset.d; [ord[i], ord[j]] = [ord[j], ord[i]]; draw(); $('#fb-' + s.id).textContent = ''; }); $(`#${s.id}S`).addEventListener('click', () => { ord = derange(s.items.length); draw(); $('#fb-' + s.id).textContent = ''; }); });
+    return head(s) + (s.svg || '') + `<div class="pyr" id="${s.id}L"></div><div class="row"><button class="go" data-check="${s.id}">Check my order</button><button id="${s.id}S">Shuffle again</button></div><div class="fb" id="fb-${s.id}" aria-live="polite"></div>`;
+  },
+  place(s) {
+    let sel = null; const where = {}; // slot -> tile
+    const bankOrder = derange(s.tiles.length);
+    const draw = () => {
+      const used = Object.values(where);
+      $(`#${s.id}B`).innerHTML = bankOrder.map(i => s.tiles[i]).filter(t => !used.includes(t.id)).map(t => `<button class="tile${sel === t.id ? ' sel' : ''}" draggable="true" data-tile="${t.id}">${md(t.t)}</button>`).join('') || '<span class="small">All pieces placed. Check your letter.</span>';
+      $$(`#${s.id}T .slot`).forEach(sl => { const t = s.tiles.find(x => x.id === where[sl.dataset.slot]); sl.classList.remove('ok', 'bad'); sl.innerHTML = t ? `<button class="tile in" data-back="${sl.dataset.slot}" title="Click to send back">${md(t.t)}</button>` : `<span class="hint">${esc(sl.dataset.hint)}</span>`; });
+    };
+    const put = (slot, tile) => { for (const k in where) if (where[k] === tile) delete where[k]; where[slot] = tile; sel = null; draw(); };
+    CK[s.id] = () => { let n = 0; $$(`#${s.id}T .slot`).forEach(sl => { const ok = where[sl.dataset.slot] === sl.dataset.slot; if (ok) n++; sl.classList.toggle('ok', ok); sl.classList.toggle('bad', !!where[sl.dataset.slot] && !ok); }); fb(s.id, n === s.tiles.length, `${n} of ${s.tiles.length} pieces in the right place.` + (n < s.tiles.length ? ' Click a red piece to send it back, then try again.' : ' ' + s.done)); };
+    CK[s.id + 'R'] = () => { s.tiles.forEach(t => where[t.id] = t.id); draw(); CK[s.id](); };
+    queueMicrotask(() => {
+      draw();
+      const root = $('#' + s.id);
+      root.addEventListener('click', e => { const t = e.target.closest('[data-tile]'), b = e.target.closest('[data-back]'), sl = e.target.closest('.slot'); if (b) { delete where[b.dataset.back]; draw(); return; } if (t) { sel = sel === t.dataset.tile ? null : t.dataset.tile; draw(); return; } if (sl && sel) put(sl.dataset.slot, sel); });
+      root.addEventListener('dragstart', e => { const t = e.target.closest('[data-tile]'); if (t) e.dataTransfer.setData('text/plain', t.dataset.tile); });
+      root.addEventListener('dragover', e => { if (e.target.closest('.slot')) e.preventDefault(); });
+      root.addEventListener('drop', e => { const sl = e.target.closest('.slot'); if (!sl) return; e.preventDefault(); put(sl.dataset.slot, e.dataTransfer.getData('text/plain')); });
+    });
+    return head(s) + `<div class="placewrap"><div><p class="small"><b>Pieces:</b> drag a piece onto the letter, or click a piece and then click its place.</p><div class="bank" id="${s.id}B"></div></div><div class="letter" id="${s.id}T">${s.slots.map(x => `<div class="slot" data-slot="${x[0]}" data-hint="${esc(x[1])}" style="grid-area:${x[0]}"></div>`).join('')}</div></div>` + btns(s.id, true);
+  },
+  briefs(s) {
+    queueMicrotask(() => { const set = i => { store.brief = i; persist(); $$(`#${s.id} .brief`).forEach((x, j) => x.setAttribute('aria-pressed', j === i)); }; set(store.brief ?? 0); $(`#${s.id}`).addEventListener('click', e => { const b = e.target.closest('.brief'); if (b) set(+b.dataset.b); }); });
+    return head(s) + `<div class="briefs">${s.items.map((b, i) => `<button class="brief" data-b="${i}" aria-pressed="false"><span class="tag">Option ${'ABCD'[i]}</span><h3>${esc(b[0])}</h3><p>${md(b[1])}</p>${b[2] ? `<p class="small">${md(b[2])}</p>` : ''}</button>`).join('')}</div>` + (s.gc ? `<div class="panel">${md(s.gc)}</div>` : '') + `<h3 class="mt">AMP plan</h3><div class="form">${s.plan.map((l, i) => `<label>${esc(l)}<input data-keep="plan${i}"></label>`).join('')}</div>`;
+  },
+  write(s) {
+    const W = s;
+    queueMicrotask(() => {
+      const upd = () => { const w = W.count.reduce((a, id) => a + words($('#' + id).value), 0); $('#wcount').textContent = `${w} words` + (w < W.target[0] ? ` (aim for ${W.target[0]} to ${W.target[1]})` : w > W.target[1] ? ' (over the limit: what can you cut?)' : ' (on target)'); };
+      $('#checks').innerHTML = '<li><span class="ic q">?</span><span>Write your piece, then press Run my checks.</span></li>';
+      $('#run').addEventListener('click', () => { const v = {}; W.fields.forEach(f => v[f.id] = $('#' + f.id).value); v.words = W.count.reduce((a, id) => a + words(v[id]), 0); v.all = W.count.map(id => v[id]).join('\n\n'); const res = W.checks(v, { words, paras }); $('#checks').innerHTML = res.map(([ok, m]) => `<li><span class="ic ${ok ? 'y' : 'n'}">${ok ? '✓' : '✗'}</span><span>${esc(m)}</span></li>`).join(''); });
+      document.addEventListener('input', upd); upd();
+      const nameOK = () => { const nm = $('#nm').value.trim(); if (!nm) { fb('out', false, 'Add your name first.'); $('#nm').focus(); } return nm; };
+      const doc = () => { const v = {}; W.fields.forEach(f => v[f.id] = $('#' + f.id).value); return v; };
+      $('#dl').addEventListener('click', () => { const nm = nameOK(); if (!nm) return; const v = doc(); const body = W.fields.filter(f => f.id !== 'nm').map(f => v[f.id] ? `<p style="font-family:Arial;font-size:9pt;color:#666;margin:14pt 0 2pt">${esc(f.label)}</p>${paras(v[f.id]).map(p => `<p>${esc(p)}</p>`).join('')}` : '').join(''); const html = `<html><head><meta charset="utf-8"><title>${esc(C.title)}</title></head><body style="font-family:Georgia,serif;font-size:12pt"><p style="font-family:Arial;font-size:10pt">${esc(nm)} · ${esc(C.title)} · Brief: ${esc((C.briefs || [])[store.brief ?? 0] || '')}</p>${body}</body></html>`; try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' })); a.download = `${C.file} - ${nm.replace(/[^\p{L}\p{N} .\-_]/gu, '')}.doc`; document.body.appendChild(a); a.click(); a.remove(); fb('out', true, 'Download started. If nothing happened, use Copy my writing and paste it into a Word document.'); } catch (e) { fb('out', false, 'Download is blocked here. Use Copy my writing instead.'); } });
+      $('#cp').addEventListener('click', async () => { const v = doc(); const t = [`Name: ${v.nm}`, `${C.title}`, ...W.fields.filter(f => f.id !== 'nm').map(f => `\n${f.label}\n${v[f.id]}`)].join('\n'); try { await navigator.clipboard.writeText(t); fb('out', true, 'Copied. Paste it into a Word document and upload it to Toddle.'); } catch (e) { fb('out', false, 'Copy is blocked here. Select your text and press Ctrl+C (Cmd+C on a Mac).'); } });
+    });
+    return head(s) + `<div class="write"><div>${s.fields.map(f => `<label>${esc(f.label)}${f.rows ? `<textarea id="${f.id}" data-keep="${f.id}" rows="${f.rows}"${f.big ? ' class="big"' : ''}></textarea>` : `<input id="${f.id}" data-keep="${f.id}">`}</label>`).join('')}<div class="count" id="wcount"></div></div><div><div class="panel"><h3>Automatic checks</h3><p class="small">These look for conventions. They cannot judge quality: that is your job.</p><ul class="checks" id="checks"></ul><div class="row"><button class="go" id="run">Run my checks</button></div></div><div class="panel mt"><h3>Self-check</h3><div class="self">${s.self.map((t, i) => `<label><input type="checkbox" data-keep="self${i}"> <span>${md(t)}</span></label>`).join('')}</div></div></div></div><div class="toddle"><h3>Hand it in on Toddle</h3><ol><li>Download your writing as a Word file (or copy it and paste it into a Word document).</li><li>Check the file name includes your name.</li><li>Upload the file to this task on Toddle.</li></ol><div class="row"><button class="go" id="dl">Download as Word file</button><button id="cp">Copy my writing</button></div><div class="fb" id="fb-out" aria-live="polite"></div></div>`;
+  },
+};
+const main = $('#main');
+main.innerHTML = C.sections.map(s => `<section id="${s.id}"><div class="wrap">${R[s.type](s)}</div></section>`).join('');
+$('#plan').innerHTML = C.sections.filter(s => s.time).map(s => `<a href="#${s.id}">${esc(s.short || s.tag)} · ${s.time} min</a>`).join('');
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-check]'); if (c) CK[c.dataset.check]();
+  const r = e.target.closest('[data-reveal]'); if (r && CK[r.dataset.reveal + 'R']) CK[r.dataset.reveal + 'R']();
+  const sh = e.target.closest('[data-show]'); if (sh) { const p = $('#' + sh.dataset.show); p.hidden = !p.hidden; }
+  const w = e.target.closest('.tok .w'); if (w) { w.classList.toggle('on'); w.setAttribute('aria-pressed', w.classList.contains('on')); }
+});
+document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.tok .w'); if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); w.click(); } const sg = e.target.closest && e.target.closest('.seg'); if (sg && e.key === 'Enter') sg.click(); });
+document.addEventListener('click', e => { const sg = e.target.closest && e.target.closest('.seg'); if (sg) { const sec = sg.closest('section'); const sel = $(`#${sec.id}a${sg.dataset.n - 1}`); if (sel) sel.focus(); } });
+// restore and keep inputs
+$$('[data-keep]').forEach(el => { const k = el.dataset.keep, v = store['f_' + k]; if (v !== undefined) { if (el.type === 'checkbox') el.checked = v; else el.value = v; } });
+$$('textarea:not([data-keep])').forEach(el => { el.dataset.keep = el.id; const v = store['f_' + el.id]; if (v !== undefined) el.value = v; });
+document.addEventListener('input', e => { const el = e.target.closest && e.target.closest('[data-keep]'); if (!el) return; store['f_' + el.dataset.keep] = el.type === 'checkbox' ? el.checked : el.value; persist(); });
+document.addEventListener('change', e => { const el = e.target.closest && e.target.closest('[data-keep]'); if (el && el.type === 'checkbox') { store['f_' + el.dataset.keep] = el.checked; persist(); } });
+document.dispatchEvent(new Event('input'));
+}
+
+</script>
+</body>
+</html>
